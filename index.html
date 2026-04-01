@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>DEEP AI PREDICTION • VIP • WIN BIG</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #05070f;
+      color: #ffffff;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* animated background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 10% 20%, rgba(0, 200, 255, 0.1), transparent 60%),
+                  radial-gradient(circle at 90% 80%, rgba(170, 0, 255, 0.08), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 16px 18px 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* header */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .ai-badge {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-weight: 800;
+      font-size: 0.7rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 12px rgba(0,114,255,0.5);
+    }
+    .accuracy {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(4px);
+      padding: 6px 12px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFFFFF, #00e0ff, #aaffff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .highlight {
+      color: #ffd966;
+      text-shadow: 0 0 8px #ffaa33;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+    }
+    .sub {
+      font-size: 0.9rem;
+      color: #a0afc5;
+      margin-bottom: 20px;
+      border-left: 3px solid #00e0ff;
+      padding-left: 12px;
+    }
+
+    /* prediction card - mobile friendly */
+    .prediction-panel {
+      background: rgba(12, 16, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      padding: 20px 16px;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      box-shadow: 0 20px 35px rgba(0,0,0,0.5), 0 0 15px rgba(0,200,255,0.2);
+      margin-bottom: 24px;
+    }
+    .color-grid {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 20px 0 18px;
+    }
+    .color-card {
+      background: #0f1222;
+      border-radius: 28px;
+      padding: 12px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid #2a2f4a;
+      flex: 1;
+      min-width: 90px;
+    }
+    .color-card:active {
+      transform: scale(0.96);
+    }
+    .color-circle {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      transition: 0.2s;
+    }
+    .red-circle { background: radial-gradient(circle at 30% 30%, #ff5e5e, #b91c1c); box-shadow: 0 0 15px #ff4d4d; }
+    .green-circle { background: radial-gradient(circle at 30% 30%, #2ecc71, #0f6e3f); box-shadow: 0 0 15px #2ecc71; }
+    .violet-circle { background: radial-gradient(circle at 30% 30%, #c084fc, #7c3aed); box-shadow: 0 0 15px #aa66ff; }
+    .color-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin: 6px 0 4px;
+    }
+    .prediction-rate {
+      font-size: 0.65rem;
+      background: #1e223a;
+      padding: 3px 8px;
+      border-radius: 30px;
+      display: inline-block;
+    }
+    .ai-predict {
+      background: linear-gradient(90deg, #0f172f, #0a0e1c);
+      padding: 12px 14px;
+      border-radius: 50px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+    .blink-text {
+      animation: pulse 1s infinite;
+      font-weight: 800;
+      color: #00ffe1;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.6; text-shadow: 0 0 0 cyan;}
+      100% { opacity: 1; text-shadow: 0 0 6px cyan;}
+    }
+
+    /* benefits - grid responsive */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .benefit-card {
+      background: rgba(15, 20, 38, 0.8);
+      backdrop-filter: blur(4px);
+      border-radius: 24px;
+      padding: 14px 10px;
+      text-align: center;
+      border: 1px solid rgba(0,255,255,0.2);
+    }
+    .benefit-card i {
+      font-size: 1.6rem;
+      color: #00e0ff;
+      margin-bottom: 8px;
+    }
+    .benefit-card h3 {
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+    .benefit-card p {
+      font-size: 0.7rem;
+      opacity: 0.8;
+    }
+
+    /* gift codes */
+    .code-box {
+      background: #0a0e1c;
+      border-radius: 28px;
+      padding: 18px 16px;
+      margin: 20px 0;
+      border: 1px solid rgba(0,224,255,0.4);
+    }
+    .code-box h2 {
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .code-item {
+      background: #00000060;
+      font-family: monospace;
+      font-size: 0.7rem;
+      padding: 10px 12px;
+      border-radius: 40px;
+      margin: 10px 0;
+      word-break: break-all;
+      border-left: 3px solid #00e0ff;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .code-item:active {
+      background: #00e0ff20;
+    }
+
+    /* telegram button */
+    .tg-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(95deg, #0088cc, #006699);
+      padding: 16px 24px;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      text-decoration: none;
+      color: white;
+      transition: 0.2s;
+      box-shadow: 0 8px 20px rgba(0,136,204,0.4);
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      margin: 12px 0;
+    }
+    .tg-button:active {
+      transform: scale(0.97);
+    }
+    .tg-button i {
+      font-size: 1.4rem;
+    }
+
+    /* floating win toasts */
+    .win-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 16px;
+      right: 16px;
+      background: linear-gradient(135deg, #f7971e, #ffd200);
+      color: #1f1a0a;
+      padding: 12px 18px;
+      border-radius: 60px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 1000;
+      box-shadow: 0 0 25px rgba(255,200,0,0.6);
+      font-size: 0.85rem;
+      backdrop-filter: blur(8px);
+      animation: slideUp 0.4s ease;
+      pointer-events: none;
+      max-width: calc(100% - 32px);
+      margin: 0 auto;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .fake-win-pop {
+      position: fixed;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(145deg, #ffb347, #ff7e05);
+      padding: 14px 20px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 900;
+      color: #fff;
+      z-index: 1001;
+      white-space: nowrap;
+      box-shadow: 0 0 50px rgba(255, 100, 0, 0.9);
+      animation: centerPop 0.5s cubic-bezier(0.34, 1.2, 0.8, 1);
+      font-family: monospace;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+    @keyframes centerPop {
+      0% { opacity: 0; transform: translate(-50%, 20px) scale(0.7);}
+      100% { opacity: 1; transform: translate(-50%, -30px) scale(1);}
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.65rem;
+      color: #6f7a8c;
+    }
+
+    @media (max-width: 450px) {
+      .container { padding: 12px 14px 30px; }
+      h1 { font-size: 1.8rem; }
+      .color-card { padding: 10px 8px; min-width: 75px; }
+      .color-circle { width: 45px; height: 45px; }
+      .color-name { font-size: 1rem; }
+      .ai-predict { font-size: 0.75rem; }
+      .benefits-grid { gap: 8px; }
+      .benefit-card { padding: 10px 6px; }
+      .tg-button { font-size: 1rem; padding: 14px 16px; }
+      .fake-win-pop { font-size: 0.8rem; white-space: normal; width: 80%; text-align: center; padding: 12px 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="top-bar">
+    <div class="ai-badge"><i class="fas fa-microchip"></i> DEEP AI v7.0</div>
+    <div class="accuracy"><i class="fas fa-chart-line"></i> 99.7% ACCURACY</div>
+  </div>
+
+  <h1>DEEP AI <span class="highlight">PREDICTION</span><br>WIN BIG EVERY DAY</h1>
+  <div class="sub"><i class="fas fa-robot"></i> AI-powered color prediction • Free gift codes • 100% free channel</div>
+
+  <!-- PREDICTION PANEL -->
+  <div class="prediction-panel" id="predictionPanel">
+    <div style="text-align: center; font-weight: 700; font-size: 0.9rem;">🎰 LIVE AI PREDICTION ENGINE 🧠</div>
+    <div class="color-grid" id="colorOptions">
+      <div class="color-card" data-color="red">
+        <div class="color-circle red-circle"></div>
+        <div class="color-name">RED</div>
+        <div class="prediction-rate">🔥 98%</div>
+      </div>
+      <div class="color-card" data-color="green">
+        <div class="color-circle green-circle"></div>
+        <div class="color-name">GREEN</div>
+        <div class="prediction-rate">🍀 97%</div>
+      </div>
+      <div class="color-card" data-color="violet">
+        <div class="color-circle violet-circle"></div>
+        <div class="color-name">VIOLET</div>
+        <div class="prediction-rate">💜 99%</div>
+      </div>
+    </div>
+    <div class="ai-predict" id="aiPredictionText">
+      🤖 AI ANALYZING... <span class="blink-text">predicting next winner</span>
+    </div>
+    <div style="text-align: center; margin-top: 10px; font-size: 0.6rem; opacity: 0.6;">
+      <i class="fas fa-users"></i> 24,891 active predictions
+    </div>
+  </div>
+
+  <!-- BENEFITS -->
+  <div class="benefits-grid">
+    <div class="benefit-card"><i class="fas fa-chart-simple"></i> <h3>99%+ Accuracy</h3><p>Deep learning AI</p></div>
+    <div class="benefit-card"><i class="fas fa-gift"></i> <h3>Free Gift Codes</h3><p>Daily exclusive</p></div>
+    <div class="benefit-card"><i class="fas fa-bolt"></i> <h3>Instant Alerts</h3><p>Telegram notifs</p></div>
+    <div class="benefit-card"><i class="fas fa-coins"></i> <h3>100% Free</h3><p>No payment needed</p></div>
+  </div>
+
+  <!-- GIFT CODES -->
+  <div class="code-box">
+    <h2><i class="fas fa-ticket-alt"></i> FREE GIFT CODES</h2>
+    <p style="font-size: 0.7rem; margin-bottom: 10px;">Tap to copy — redeem in Telegram</p>
+    <div class="code-item" data-code="4FEDEB5E3D68EEF9338F758E962CD6A2">🔑 4FEDEB5E3D68EEF9338F758E962CD6A2</div>
+    <div class="code-item" data-code="C0E6BB4F29340514AC716F71918B8481">🔑 C0E6BB4F29340514AC716F71918B8481</div>
+    <div class="code-item" data-code="7F9A9B0A13D3B8A39B2671724259DA0E">🔑 7F9A9B0A13D3B8A39B2671724259DA0E</div>
+  </div>
+
+  <!-- JOIN BUTTON -->
+  <button class="tg-button" id="telegramJoinBtn">
+    <i class="fab fa-telegram"></i> JOIN TELEGRAM CHANNEL <i class="fas fa-arrow-right"></i>
+  </button>
+  <div style="text-align: center; font-size: 0.65rem;">🚀 VIP access • Instant win signals • Daily codes</div>
+
+  <footer>
+    <i class="fas fa-shield-alt"></i> AI predictive analytics • No investment required
+  </footer>
+</div>
+
+<script>
+  const TG_LINK = "https://t.me/+keMK3Pea-jhhZGNl";
+  const joinBtn = document.getElementById('telegramJoinBtn');
+  
+  function redirectToTelegram() {
+    window.open(TG_LINK, '_blank');
+    showFakeWinMessage("✨ VIP ACCESS ACTIVATED ✨", "linear-gradient(135deg,#f09819,#ff5e00)");
+    showBigWinAnimation("🎁 TELEGRAM BONUS READY");
+  }
+  joinBtn.addEventListener('click', redirectToTelegram);
+  
+  // FAKE WIN POPUP SYSTEM
+  const fakeWinners = [
+    "🎉 @CryptoBull won ₹12,500! 🎉", "💎 LuckyUser won 0.35 BTC! 💎", "🔥 DEEP_AI_WINNER +₹8,200 🔥",
+    "⚡ PREDICTION KING earned $1,450 ⚡", "🟢 GREEN HIT! +₹5,300 🟢", "🏆 VIP member got ₹25,000 bonus! 🏆",
+    "🌈 VIOLET JACKPOT! +₹18,700 🌈", "🤖 AI signal → WINNER +500 USDT 🤖", "⭐ STAR BONUS: +₹9,999 ⭐",
+    "💸 Instant payout: 2.4x multiplier 💸"
+  ];
+  
+  const winMessagesCenter = [
+    "🔥 PREDICTION WIN! +₹5,420 🔥", "💎 ACCURATE CALL! +$289 💎", "⚡ VIP HIT! +₹8,700 ⚡",
+    "🌈 MULTIPLIER ACTIVE! 2.3x 🌈", "🤖 RED WINNER! +$1,200 🤖", "🏆 JACKPOT DROP! 🏆"
+  ];
+  
+  let winInterval;
+  
+  function showFakeWinMessage(customMsg = null, customGradient = null) {
+    const msg = customMsg || fakeWinners[Math.floor(Math.random() * fakeWinners.length)];
+    const toast = document.createElement('div');
+    toast.className = 'win-toast';
+    toast.innerHTML = `<i class="fas fa-trophy" style="font-size:1.2rem;"></i> ${msg}`;
+    if (customGradient) {
+      toast.style.background = customGradient;
+      toast.style.color = "white";
+    } else {
+      const gradients = ['linear-gradient(135deg,#f7971e,#ffd200)', 'linear-gradient(135deg,#00c6fb,#005bea)', 'linear-gradient(135deg,#f83600,#f9d423)', 'linear-gradient(135deg,#8e2de2,#4a00e0)'];
+      toast.style.background = gradients[Math.floor(Math.random() * gradients.length)];
+      toast.style.color = "white";
+    }
+    document.body.appendChild(toast);
+    setTimeout(() => { if(toast && toast.remove) toast.remove(); }, 3500);
+  }
+  
+  function showBigWinAnimation(customText = null) {
+    const text = customText || winMessagesCenter[Math.floor(Math.random() * winMessagesCenter.length)];
+    const pop = document.createElement('div');
+    pop.className = 'fake-win-pop';
+    pop.innerHTML = `<i class="fas fa-crown"></i> ${text} <i class="fas fa-gem"></i>`;
+    document.body.appendChild(pop);
+    setTimeout(() => { if(pop && pop.remove) pop.remove(); }, 1800);
+  }
+  
+  // random fake wins every 7-11 sec
+  function startRandomWinSimulator() {
+    if(winInterval) clearInterval(winInterval);
+    winInterval = setInterval(() => {
+      showFakeWinMessage();
+      if(Math.random() > 0.65) {
+        setTimeout(() => showBigWinAnimation(), 200);
+      }
+    }, 8500);
+  }
+  
+  // COLOR PREDICTION ANIMATION + WIN EFFECT
+  const colorCards = document.querySelectorAll('.color-card');
+  const aiText = document.getElementById('aiPredictionText');
+  
+  function animatePrediction(selectedColor) {
+    let dots = 0;
+    const interval = setInterval(() => {
+      dots = (dots % 3) + 1;
+      aiText.innerHTML = `🤖 AI SCANNING DEEP DATA${'.'.repeat(dots)} <span class="blink-text">⚡</span>`;
+    }, 350);
+    setTimeout(() => {
+      clearInterval(interval);
+      const colorUpper = selectedColor.toUpperCase();
+      aiText.innerHTML = `✨ AI PREDICTION: <span style="color:#ffd966; font-weight:800;">${colorUpper}</span> with 98.9% accuracy ✨`;
+      setTimeout(() => {
+        showBigWinAnimation(`🎯 ${colorUpper} HIT! +₹6,666 🎯`);
+        showFakeWinMessage(`✅ ${colorUpper} PREDICTION WINNER! +₹4,200 ✅`);
+      }, 500);
+    }, 1400);
+  }
+  
+  colorCards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      const color = card.getAttribute('data-color');
+      animatePrediction(color);
+      card.style.transform = "scale(0.95)";
+      setTimeout(() => { card.style.transform = ""; }, 150);
+      // extra fake win vibe
+      setTimeout(() => {
+        showFakeWinMessage(`💎 You picked ${color.toUpperCase()} • BONUS ACTIVE 💎`);
+      }, 700);
+    });
+  });
+  
+  // LIVE AI ROTATION
+  let rotationInterval;
+  function startLiveAIRotation() {
+    const colorsList = ['RED', 'GREEN', 'VIOLET'];
+    let idx = 0;
+    rotationInterval = setInterval(() => {
+      if(!aiText.innerHTML.includes("SCANNING")) {
+        const next = colorsList[idx % colorsList.length];
+        aiText.innerHTML = `🧠 LIVE: Next high probability → <span style="color:#88ffdd;">${next}</span> 🚀`;
+        idx++;
+      }
+    }, 4800);
+  }
+  
+  // COPY CODE FUNCTIONALITY
+  const codeItems = document.querySelectorAll('.code-item');
+  codeItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const code = item.getAttribute('data-code') || item.innerText.replace('🔑 ', '').trim();
+      navigator.clipboard.writeText(code);
+      showFakeWinMessage("📋 Gift code copied! Redeem in TG", "linear-gradient(135deg,#1e3c72,#2a5298)");
+      item.style.opacity = "0.7";
+      setTimeout(() => item.style.opacity = "1", 300);
+    });
+  });
+  
+  // initial fake wins to impress
+  setTimeout(() => { showFakeWinMessage("🎁 @NewUser won ₹500 welcome bonus!"); }, 1800);
+  setTimeout(() => { showBigWinAnimation("✨ DROP #VIP_WINNER ✨"); }, 4000);
+  
+  startRandomWinSimulator();
+  startLiveAIRotation();
+  
+  window.addEventListener('beforeunload', () => {
+    if(winInterval) clearInterval(winInterval);
+    if(rotationInterval) clearInterval(rotationInterval);
+  });
+</script>
+</body>
+</html>
