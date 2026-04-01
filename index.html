@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-  <title>DEEP AI PREDICTION • VIP • WIN BIG</title>
+  <title>DEEP AI PREDICTION • WINGO 1MIN • VIP</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
@@ -22,7 +22,6 @@
       position: relative;
     }
 
-    /* animated background */
     body::before {
       content: "";
       position: fixed;
@@ -44,7 +43,6 @@
       z-index: 2;
     }
 
-    /* header */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -83,9 +81,6 @@
     .highlight {
       color: #ffd966;
       text-shadow: 0 0 8px #ffaa33;
-      background: none;
-      -webkit-background-clip: unset;
-      background-clip: unset;
     }
     .sub {
       font-size: 0.9rem;
@@ -95,14 +90,102 @@
       padding-left: 12px;
     }
 
-    /* prediction card - mobile friendly */
+    /* WINGO TIMER SECTION */
+    .wingo-section {
+      background: linear-gradient(135deg, #0a0f1f, #03050c);
+      border-radius: 28px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(0, 255, 255, 0.4);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4), 0 0 10px rgba(0,255,255,0.2);
+    }
+    .wingo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+    .wingo-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffd966, #ffaa33);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .online-badge {
+      background: #2ecc71;
+      color: #000;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .period-box {
+      background: #00000060;
+      border-radius: 16px;
+      padding: 12px;
+      margin: 12px 0;
+      text-align: center;
+      border: 1px solid #33ff33;
+    }
+    .period-label {
+      font-size: 0.7rem;
+      color: #88aaff;
+      letter-spacing: 1px;
+    }
+    .period-number {
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: monospace;
+      color: #33ff33;
+      word-break: break-all;
+    }
+    .timer-box {
+      text-align: center;
+      margin: 15px 0;
+    }
+    .timer-digits {
+      font-size: 2.2rem;
+      font-weight: 800;
+      font-family: monospace;
+      background: #00000080;
+      padding: 8px 16px;
+      border-radius: 60px;
+      display: inline-block;
+      letter-spacing: 4px;
+      color: #ffd966;
+      text-shadow: 0 0 10px #ffaa33;
+    }
+    .result-box {
+      text-align: center;
+      margin-top: 12px;
+      padding: 10px;
+      background: #0f1222;
+      border-radius: 40px;
+    }
+    .result-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #33ff33;
+      text-shadow: 0 0 8px #33ff33;
+    }
+    .small-text {
+      font-size: 0.65rem;
+      opacity: 0.7;
+    }
+
+    /* prediction card */
     .prediction-panel {
       background: rgba(12, 16, 32, 0.85);
       backdrop-filter: blur(12px);
       border-radius: 32px;
       padding: 20px 16px;
       border: 1px solid rgba(0, 255, 255, 0.3);
-      box-shadow: 0 20px 35px rgba(0,0,0,0.5), 0 0 15px rgba(0,200,255,0.2);
       margin-bottom: 24px;
     }
     .color-grid {
@@ -123,31 +206,18 @@
       flex: 1;
       min-width: 90px;
     }
-    .color-card:active {
-      transform: scale(0.96);
-    }
+    .color-card:active { transform: scale(0.96); }
     .color-circle {
       width: 55px;
       height: 55px;
       border-radius: 50%;
       margin: 0 auto 10px;
-      transition: 0.2s;
     }
     .red-circle { background: radial-gradient(circle at 30% 30%, #ff5e5e, #b91c1c); box-shadow: 0 0 15px #ff4d4d; }
     .green-circle { background: radial-gradient(circle at 30% 30%, #2ecc71, #0f6e3f); box-shadow: 0 0 15px #2ecc71; }
     .violet-circle { background: radial-gradient(circle at 30% 30%, #c084fc, #7c3aed); box-shadow: 0 0 15px #aa66ff; }
-    .color-name {
-      font-size: 1.3rem;
-      font-weight: 800;
-      margin: 6px 0 4px;
-    }
-    .prediction-rate {
-      font-size: 0.65rem;
-      background: #1e223a;
-      padding: 3px 8px;
-      border-radius: 30px;
-      display: inline-block;
-    }
+    .color-name { font-size: 1.3rem; font-weight: 800; margin: 6px 0 4px; }
+    .prediction-rate { font-size: 0.65rem; background: #1e223a; padding: 3px 8px; border-radius: 30px; display: inline-block; }
     .ai-predict {
       background: linear-gradient(90deg, #0f172f, #0a0e1c);
       padding: 12px 14px;
@@ -157,17 +227,9 @@
       font-size: 0.9rem;
       margin-top: 8px;
     }
-    .blink-text {
-      animation: pulse 1s infinite;
-      font-weight: 800;
-      color: #00ffe1;
-    }
-    @keyframes pulse {
-      0% { opacity: 0.6; text-shadow: 0 0 0 cyan;}
-      100% { opacity: 1; text-shadow: 0 0 6px cyan;}
-    }
+    .blink-text { animation: pulse 1s infinite; font-weight: 800; color: #00ffe1; }
+    @keyframes pulse { 0% { opacity: 0.6; } 100% { opacity: 1; text-shadow: 0 0 6px cyan;} }
 
-    /* benefits - grid responsive */
     .benefits-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -182,21 +244,10 @@
       text-align: center;
       border: 1px solid rgba(0,255,255,0.2);
     }
-    .benefit-card i {
-      font-size: 1.6rem;
-      color: #00e0ff;
-      margin-bottom: 8px;
-    }
-    .benefit-card h3 {
-      font-size: 0.9rem;
-      margin-bottom: 4px;
-    }
-    .benefit-card p {
-      font-size: 0.7rem;
-      opacity: 0.8;
-    }
+    .benefit-card i { font-size: 1.6rem; color: #00e0ff; margin-bottom: 8px; }
+    .benefit-card h3 { font-size: 0.9rem; margin-bottom: 4px; }
+    .benefit-card p { font-size: 0.7rem; opacity: 0.8; }
 
-    /* gift codes */
     .code-box {
       background: #0a0e1c;
       border-radius: 28px;
@@ -204,12 +255,7 @@
       margin: 20px 0;
       border: 1px solid rgba(0,224,255,0.4);
     }
-    .code-box h2 {
-      font-size: 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .code-box h2 { font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
     .code-item {
       background: #00000060;
       font-family: monospace;
@@ -220,13 +266,7 @@
       word-break: break-all;
       border-left: 3px solid #00e0ff;
       cursor: pointer;
-      transition: 0.1s;
     }
-    .code-item:active {
-      background: #00e0ff20;
-    }
-
-    /* telegram button */
     .tg-button {
       display: flex;
       align-items: center;
@@ -237,7 +277,6 @@
       border-radius: 60px;
       font-size: 1.2rem;
       font-weight: 800;
-      text-decoration: none;
       color: white;
       transition: 0.2s;
       box-shadow: 0 8px 20px rgba(0,136,204,0.4);
@@ -246,21 +285,14 @@
       width: 100%;
       margin: 12px 0;
     }
-    .tg-button:active {
-      transform: scale(0.97);
-    }
-    .tg-button i {
-      font-size: 1.4rem;
-    }
-
-    /* floating win toasts */
+    .tg-button:active { transform: scale(0.97); }
     .win-toast {
       position: fixed;
       bottom: 20px;
       left: 16px;
       right: 16px;
-      background: linear-gradient(135deg, #f7971e, #ffd200);
-      color: #1f1a0a;
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      color: white;
       padding: 12px 18px;
       border-radius: 60px;
       font-weight: bold;
@@ -268,19 +300,15 @@
       align-items: center;
       gap: 12px;
       z-index: 1000;
-      box-shadow: 0 0 25px rgba(255,200,0,0.6);
+      box-shadow: 0 0 25px rgba(46,204,113,0.6);
       font-size: 0.85rem;
-      backdrop-filter: blur(8px);
       animation: slideUp 0.4s ease;
       pointer-events: none;
-      max-width: calc(100% - 32px);
-      margin: 0 auto;
     }
     @keyframes slideUp {
       from { transform: translateY(100px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
-
     .fake-win-pop {
       position: fixed;
       top: 30%;
@@ -296,33 +324,19 @@
       white-space: nowrap;
       box-shadow: 0 0 50px rgba(255, 100, 0, 0.9);
       animation: centerPop 0.5s cubic-bezier(0.34, 1.2, 0.8, 1);
-      font-family: monospace;
-      letter-spacing: 1px;
-      text-align: center;
     }
     @keyframes centerPop {
       0% { opacity: 0; transform: translate(-50%, 20px) scale(0.7);}
       100% { opacity: 1; transform: translate(-50%, -30px) scale(1);}
     }
-
-    footer {
-      text-align: center;
-      margin-top: 28px;
-      font-size: 0.65rem;
-      color: #6f7a8c;
-    }
-
+    footer { text-align: center; margin-top: 28px; font-size: 0.65rem; color: #6f7a8c; }
     @media (max-width: 450px) {
       .container { padding: 12px 14px 30px; }
       h1 { font-size: 1.8rem; }
+      .timer-digits { font-size: 1.6rem; }
       .color-card { padding: 10px 8px; min-width: 75px; }
       .color-circle { width: 45px; height: 45px; }
-      .color-name { font-size: 1rem; }
-      .ai-predict { font-size: 0.75rem; }
-      .benefits-grid { gap: 8px; }
-      .benefit-card { padding: 10px 6px; }
-      .tg-button { font-size: 1rem; padding: 14px 16px; }
-      .fake-win-pop { font-size: 0.8rem; white-space: normal; width: 80%; text-align: center; padding: 12px 16px; }
+      .fake-win-pop { font-size: 0.8rem; white-space: normal; width: 80%; text-align: center; }
     }
   </style>
 </head>
@@ -336,10 +350,31 @@
   <h1>DEEP AI <span class="highlight">PREDICTION</span><br>WIN BIG EVERY DAY</h1>
   <div class="sub"><i class="fas fa-robot"></i> AI-powered color prediction • Free gift codes • 100% free channel</div>
 
+  <!-- WINGO 1MIN SECTION -->
+  <div class="wingo-section">
+    <div class="wingo-header">
+      <div class="wingo-title"><i class="fas fa-chart-line"></i> WINGO 1min</div>
+      <div class="online-badge" id="onlineUsersBadge"><i class="fas fa-user"></i> <span id="onlineCount">1,284</span> Online</div>
+    </div>
+    <div class="period-box">
+      <div class="period-label">📅 PERIOD ID</div>
+      <div class="period-number" id="periodDisplay">Loading...</div>
+    </div>
+    <div class="timer-box">
+      <div class="timer-digits" id="timerDisplay">00 : 00</div>
+      <div class="small-text">⏱️ Next result in</div>
+    </div>
+    <div class="result-box">
+      <div class="small-text">🎲 LAST RESULT</div>
+      <div class="result-value" id="resultDisplay">--</div>
+      <div class="small-text" id="resultType">waiting...</div>
+    </div>
+  </div>
+
   <!-- PREDICTION PANEL -->
-  <div class="prediction-panel" id="predictionPanel">
+  <div class="prediction-panel">
     <div style="text-align: center; font-weight: 700; font-size: 0.9rem;">🎰 LIVE AI PREDICTION ENGINE 🧠</div>
-    <div class="color-grid" id="colorOptions">
+    <div class="color-grid">
       <div class="color-card" data-color="red">
         <div class="color-circle red-circle"></div>
         <div class="color-name">RED</div>
@@ -360,7 +395,7 @@
       🤖 AI ANALYZING... <span class="blink-text">predicting next winner</span>
     </div>
     <div style="text-align: center; margin-top: 10px; font-size: 0.6rem; opacity: 0.6;">
-      <i class="fas fa-users"></i> 24,891 active predictions
+      <i class="fas fa-users"></i> <span id="activePredictions">24,891</span> active predictions
     </div>
   </div>
 
@@ -386,57 +421,108 @@
     <i class="fab fa-telegram"></i> JOIN TELEGRAM CHANNEL <i class="fas fa-arrow-right"></i>
   </button>
   <div style="text-align: center; font-size: 0.65rem;">🚀 VIP access • Instant win signals • Daily codes</div>
-
-  <footer>
-    <i class="fas fa-shield-alt"></i> AI predictive analytics • No investment required
-  </footer>
+  <footer><i class="fas fa-shield-alt"></i> AI predictive analytics • No investment required</footer>
 </div>
 
 <script>
-  const TG_LINK = "https://t.me/+keMK3Pea-jhhZGNl";
-  const joinBtn = document.getElementById('telegramJoinBtn');
+  // ==================== WINGO 1MIN TIMER + PERIOD + RESULT ====================
+  const resultsList = [
+    { num: "0", type: "Small" }, { num: "1", type: "Small" }, { num: "2", type: "Small" }, 
+    { num: "3", type: "Small" }, { num: "4", type: "Small" }, { num: "5", type: "Big" }, 
+    { num: "6", type: "Big" }, { num: "7", type: "Big" }, { num: "8", type: "Big" }, 
+    { num: "9", type: "Big" }
+  ];
   
-  function redirectToTelegram() {
-    window.open(TG_LINK, '_blank');
-    showFakeWinMessage("✨ VIP ACCESS ACTIVATED ✨", "linear-gradient(135deg,#f09819,#ff5e00)");
-    showBigWinAnimation("🎁 TELEGRAM BONUS READY");
+  let currentResultObj = { num: "5", type: "Big" };
+  let lastSecond = -1;
+  
+  function updateWingoTimer() {
+    const now = new Date();
+    const utcSeconds = now.getUTCSeconds();
+    const utcMinutes = now.getUTCMinutes();
+    const utcHours = now.getUTCHours();
+    
+    const remainingSeconds = 60 - utcSeconds;
+    const minutesLeft = Math.floor(remainingSeconds / 60);
+    const secsLeft = remainingSeconds % 60;
+    document.getElementById('timerDisplay').innerHTML = `${minutesLeft.toString().padStart(2,'0')} : ${secsLeft.toString().padStart(2,'0')}`;
+    
+    // generate period ID: YYYYMMDD + 1000 + total minutes since midnight
+    const totalMinutes = utcHours * 60 + utcMinutes;
+    const dateStr = now.toISOString().slice(0,10).replace(/-/g,'');
+    const periodId = `${dateStr}1000${10001 + totalMinutes}`;
+    document.getElementById('periodDisplay').innerHTML = periodId;
+    
+    // when second reaches 0, generate new result
+    if (utcSeconds === 0 && lastSecond !== 0) {
+      const randomIndex = Math.floor(Math.random() * resultsList.length);
+      currentResultObj = resultsList[randomIndex];
+      document.getElementById('resultDisplay').innerHTML = currentResultObj.num;
+      document.getElementById('resultType').innerHTML = `${currentResultObj.type} ${currentResultObj.num === "5" ? "🔵" : (currentResultObj.type === "Big" ? "🟢 BIG" : "🔴 SMALL")}`;
+      
+      // show win toast for result (fake user win based on result)
+      const winAmount = getRandomWinAmount();
+      showFakeWinMessage(`🎲 Result ${currentResultObj.num} (${currentResultObj.type}) • ${winAmount} credited to 5 users! 🎲`);
+      
+      // update active prediction count randomly
+      const activeSpan = document.getElementById('activePredictions');
+      if(activeSpan) {
+        let currentActive = parseInt(activeSpan.innerText.replace(/,/g,''));
+        let newActive = currentActive + Math.floor(Math.random() * 200) - 50;
+        newActive = Math.max(18000, Math.min(32000, newActive));
+        activeSpan.innerText = newActive.toLocaleString();
+      }
+    }
+    lastSecond = utcSeconds;
   }
-  joinBtn.addEventListener('click', redirectToTelegram);
   
-  // FAKE WIN POPUP SYSTEM
-  const fakeWinners = [
-    "🎉 @CryptoBull won ₹12,500! 🎉", "💎 LuckyUser won 0.35 BTC! 💎", "🔥 DEEP_AI_WINNER +₹8,200 🔥",
-    "⚡ PREDICTION KING earned $1,450 ⚡", "🟢 GREEN HIT! +₹5,300 🟢", "🏆 VIP member got ₹25,000 bonus! 🏆",
-    "🌈 VIOLET JACKPOT! +₹18,700 🌈", "🤖 AI signal → WINNER +500 USDT 🤖", "⭐ STAR BONUS: +₹9,999 ⭐",
-    "💸 Instant payout: 2.4x multiplier 💸"
+  // generate random win between ₹100 to ₹5,000
+  function getRandomWinAmount() {
+    const amounts = [100, 200, 250, 300, 400, 500, 600, 750, 800, 1000, 1200, 1500, 1800, 2000, 2500, 3000, 3500, 4000, 4500, 5000];
+    const randomIndex = Math.floor(Math.random() * amounts.length);
+    return `₹${amounts[randomIndex].toLocaleString()}`;
+  }
+  
+  // Online users random between 800 - 3500
+  let onlineInterval;
+  function updateOnlineUsers() {
+    const onlineCountSpan = document.getElementById('onlineCount');
+    if(onlineCountSpan) {
+      const current = parseInt(onlineCountSpan.innerText.replace(/,/g,'')) || 1284;
+      const change = Math.floor(Math.random() * 60) - 20;
+      let newCount = current + change;
+      newCount = Math.max(650, Math.min(4200, newCount));
+      onlineCountSpan.innerText = newCount.toLocaleString();
+    }
+  }
+  
+  // ============= FAKE WIN SYSTEM (₹100 to ₹5,000 only) =============
+  const fakeWinnersList = [
+    "🎉 @CryptoKing", "💎 @LuckyStar", "🔥 @AlphaTrader", "⚡ @WinnerPro", 
+    "🟢 @GreenGuru", "🏆 @VIP_Raj", "🌈 @ColorMaster", "🤖 @AI_BotUser", 
+    "⭐ @DeepSeeker", "💰 @JackpotHunter", "🎯 @PrecisionPro", "🚀 @MoonShooter"
   ];
   
-  const winMessagesCenter = [
-    "🔥 PREDICTION WIN! +₹5,420 🔥", "💎 ACCURATE CALL! +$289 💎", "⚡ VIP HIT! +₹8,700 ⚡",
-    "🌈 MULTIPLIER ACTIVE! 2.3x 🌈", "🤖 RED WINNER! +$1,200 🤖", "🏆 JACKPOT DROP! 🏆"
-  ];
+  function getRandomWinMessage() {
+    const winner = fakeWinnersList[Math.floor(Math.random() * fakeWinnersList.length)];
+    const amount = getRandomWinAmount();
+    return `${winner} won ${amount}! 🎉`;
+  }
   
-  let winInterval;
-  
-  function showFakeWinMessage(customMsg = null, customGradient = null) {
-    const msg = customMsg || fakeWinners[Math.floor(Math.random() * fakeWinners.length)];
+  function showFakeWinMessage(customMsg = null) {
+    const msg = customMsg || getRandomWinMessage();
     const toast = document.createElement('div');
     toast.className = 'win-toast';
     toast.innerHTML = `<i class="fas fa-trophy" style="font-size:1.2rem;"></i> ${msg}`;
-    if (customGradient) {
-      toast.style.background = customGradient;
-      toast.style.color = "white";
-    } else {
-      const gradients = ['linear-gradient(135deg,#f7971e,#ffd200)', 'linear-gradient(135deg,#00c6fb,#005bea)', 'linear-gradient(135deg,#f83600,#f9d423)', 'linear-gradient(135deg,#8e2de2,#4a00e0)'];
-      toast.style.background = gradients[Math.floor(Math.random() * gradients.length)];
-      toast.style.color = "white";
-    }
+    const gradients = ['linear-gradient(135deg,#2ecc71,#27ae60)', 'linear-gradient(135deg,#f39c12,#e67e22)', 'linear-gradient(135deg,#3498db,#2980b9)', 'linear-gradient(135deg,#9b59b6,#8e44ad)'];
+    toast.style.background = gradients[Math.floor(Math.random() * gradients.length)];
     document.body.appendChild(toast);
-    setTimeout(() => { if(toast && toast.remove) toast.remove(); }, 3500);
+    setTimeout(() => { if(toast && toast.remove) toast.remove(); }, 3800);
   }
   
-  function showBigWinAnimation(customText = null) {
-    const text = customText || winMessagesCenter[Math.floor(Math.random() * winMessagesCenter.length)];
+  function showBigWinAnimation() {
+    const amount = getRandomWinAmount();
+    const text = `✨ ${amount} WINNER! ✨`;
     const pop = document.createElement('div');
     pop.className = 'fake-win-pop';
     pop.innerHTML = `<i class="fas fa-crown"></i> ${text} <i class="fas fa-gem"></i>`;
@@ -444,18 +530,18 @@
     setTimeout(() => { if(pop && pop.remove) pop.remove(); }, 1800);
   }
   
-  // random fake wins every 7-11 sec
+  let winInterval;
   function startRandomWinSimulator() {
     if(winInterval) clearInterval(winInterval);
     winInterval = setInterval(() => {
       showFakeWinMessage();
-      if(Math.random() > 0.65) {
-        setTimeout(() => showBigWinAnimation(), 200);
+      if(Math.random() > 0.6) {
+        setTimeout(() => showBigWinAnimation(), 300);
       }
-    }, 8500);
+    }, 9500);
   }
   
-  // COLOR PREDICTION ANIMATION + WIN EFFECT
+  // ============= COLOR PREDICTION =============
   const colorCards = document.querySelectorAll('.color-card');
   const aiText = document.getElementById('aiPredictionText');
   
@@ -470,8 +556,9 @@
       const colorUpper = selectedColor.toUpperCase();
       aiText.innerHTML = `✨ AI PREDICTION: <span style="color:#ffd966; font-weight:800;">${colorUpper}</span> with 98.9% accuracy ✨`;
       setTimeout(() => {
-        showBigWinAnimation(`🎯 ${colorUpper} HIT! +₹6,666 🎯`);
-        showFakeWinMessage(`✅ ${colorUpper} PREDICTION WINNER! +₹4,200 ✅`);
+        const winAmount = getRandomWinAmount();
+        showBigWinAnimation();
+        showFakeWinMessage(`✅ ${colorUpper} PREDICTION WINNER! ${winAmount} ✅`);
       }, 500);
     }, 1400);
   }
@@ -482,9 +569,8 @@
       animatePrediction(color);
       card.style.transform = "scale(0.95)";
       setTimeout(() => { card.style.transform = ""; }, 150);
-      // extra fake win vibe
       setTimeout(() => {
-        showFakeWinMessage(`💎 You picked ${color.toUpperCase()} • BONUS ACTIVE 💎`);
+        showFakeWinMessage(`💎 You predicted ${color.toUpperCase()} • Bonus +${getRandomWinAmount()} 💎`);
       }, 700);
     });
   });
@@ -509,15 +595,30 @@
     item.addEventListener('click', () => {
       const code = item.getAttribute('data-code') || item.innerText.replace('🔑 ', '').trim();
       navigator.clipboard.writeText(code);
-      showFakeWinMessage("📋 Gift code copied! Redeem in TG", "linear-gradient(135deg,#1e3c72,#2a5298)");
+      showFakeWinMessage("📋 Gift code copied! Redeem in TG");
       item.style.opacity = "0.7";
       setTimeout(() => item.style.opacity = "1", 300);
     });
   });
   
-  // initial fake wins to impress
-  setTimeout(() => { showFakeWinMessage("🎁 @NewUser won ₹500 welcome bonus!"); }, 1800);
-  setTimeout(() => { showBigWinAnimation("✨ DROP #VIP_WINNER ✨"); }, 4000);
+  // TELEGRAM REDIRECT
+  const TG_LINK = "https://t.me/+keMK3Pea-jhhZGNl";
+  const joinBtn = document.getElementById('telegramJoinBtn');
+  function redirectToTelegram() {
+    window.open(TG_LINK, '_blank');
+    showFakeWinMessage("✨ VIP ACCESS ACTIVATED ✨");
+    showBigWinAnimation();
+  }
+  joinBtn.addEventListener('click', redirectToTelegram);
+  
+  // INITIALIZE
+  setInterval(updateWingoTimer, 1000);
+  setInterval(updateOnlineUsers, 4000);
+  updateWingoTimer();
+  
+  // initial fake wins
+  setTimeout(() => { showFakeWinMessage(`🎁 Welcome bonus! ${getRandomWinAmount()} added`); }, 1500);
+  setTimeout(() => { showBigWinAnimation(); }, 4000);
   
   startRandomWinSimulator();
   startLiveAIRotation();
@@ -525,6 +626,7 @@
   window.addEventListener('beforeunload', () => {
     if(winInterval) clearInterval(winInterval);
     if(rotationInterval) clearInterval(rotationInterval);
+    if(onlineInterval) clearInterval(onlineInterval);
   });
 </script>
 </body>
